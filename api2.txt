@@ -1,0 +1,151 @@
+-----------------------------------------------------------------------------
+DETALS-OVERVIEW PAGE API:
+//// method post
+https://api.arila.pro/getdata/chartData
+///////example body 
+
+{
+ "pair":"BTCUSDT",
+    "count":10
+}
+
+ 
+
+
+api #11:
+
+query:/api/details/:id/chart?days=days-choice       //choice can be anything between 1 and 365
+
+return:
+{
+    prices:[
+        [
+            timestamp,
+            price
+        ],
+        Xit's variable
+    ]
+}
+
+api #12:
+
+//////////////
+https://api.arila.pro/getdata/chartDataTimeStamp?pair=BTCUSDT&from=1&to=160000000000
+
+//////////////////////
+query:/api/details/:id/chart/range?from=timestamp&to=timestamp
+
+return:
+{
+    prices:[
+        [
+            timestamp,
+            price
+        ],
+        Xit's variable
+    ]
+}
+
+api #13:
+//////////////////use coininfo api
+
+///////////////////Method Post
+https://api.arila.pro/getdata/coininfo
+ /////// example body:
+{
+    "symbol":"btc"
+}
+///////////////////////////
+query:/api/details/:id/article
+
+{
+    text:"long description of the coin..."
+}
+
+
+api #15:
+//////////////////
+https://api.arila.pro/getdata/websitelatestnews?count=10
+//////////////////////
+query:/api/news/:id?count=count
+
+return:
+[
+    {
+        image: "image url",
+        title: "news title",
+        content: "news short explanation",
+        url: "url to website",
+        stats: {
+            views: number,
+            comments: number,
+            likes: number,
+            time: timestamp
+        }
+    },
+    Xcount
+]
+
+-----------------------------------------------------------------------------
+DETAILS-HISTORICAL PAGE API:
+
+api #16:
+
+
+//// method post
+https://api.arila.pro/getdata/chartData
+///////example body 
+
+{
+ "pair":"BTCUSDT",
+    "count":10
+}
+
+
+
+query:/api/ohlc?days=days-number
+
+return:
+[
+    {
+        date: timestamp,
+        open: number,
+        high: number,
+        low: number,
+        close: number,
+        volume: number,
+        market_cap: number
+    },
+    Xdays-number
+]
+
+
+api #19:
+////////////////
+
+https://api.arila.pro/getdata/search?query=btc
+
+
+///////////////////////////////
+query:/api/search?query=query
+
+
+return:
+[
+    {
+            id: "unique id",
+            symbol: "unique symbol",
+            name: "name",
+            rank: number,
+            icon: "image url",
+            price: number
+        },
+        Xany number of matches
+]
+
+
+
+
+
+
+

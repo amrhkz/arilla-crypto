@@ -1,0 +1,129 @@
+.left{
+    /* background-color: rgb(204, 175, 175); */
+    min-height: 1200px;
+    border-radius: 10px;
+    padding: 25px 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.left>div:first-child>span{
+    font-size: 34px;
+}
+
+.cutebtns{
+    display: flex;
+    padding: 6px;
+    background-color: rgb(223, 223, 223);
+    border-radius: 10px;
+    max-width: fit-content;
+}
+.cutebtns>button{
+    padding: 8px 12px;
+    border-radius: 10px;
+}
+.notactive{
+    background-color: rgb(223, 223, 223);
+    color: black;
+}
+.cutebtns>button:hover{
+    background-color: rgb(202, 202, 202);
+    color: white;
+}
+
+.active{
+    background-color: var(--green);
+    color: white;
+
+}
+
+.chart{
+    height: 570px;
+    /* background-color: red; */
+}
+
+.converter{
+    display: flex;
+    padding: 15px 10px;
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: var(--generalshadow);
+    gap: 20px;
+}
+.converter>div:not(.converter>div:nth-child(2)){
+    flex: 1;
+}
+
+.left p{
+    overflow:hidden;
+    text-overflow: ellipsis;
+    display:-webkit-box;
+    -webkit-line-clamp:7;
+    -webkit-box-orient:vertical;
+    padding-right: 0.7rem;
+    line-height: 30px;
+    
+}
+
+
+
+.right{
+    /* background-color: rgb(102, 85, 85); */
+    min-height: 1300px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.right>div{
+    padding: 13px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    background-color: white;
+    box-shadow: var(--generalshadow);
+    border-radius: 10px;
+}
+
+.right>div>*:not(.list,button){
+    padding: 13px 8px;
+}
+
+.list{
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.listrow{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: rgb(216, 216, 216);
+    padding: 20px 8px;
+    border-radius: 10px;
+}
+
+.showmore{
+    padding: 17px;
+    border: 2px solid var(--blue);
+    border-radius: 10px;
+}
+
+.p_open{
+    overflow:hidden !important;
+    text-overflow: ellipsis !important;
+    display:-webkit-box !important;
+    -webkit-line-clamp:100 !important;
+    -webkit-box-orient:vertical !important;
+    padding-right: 0.7rem !important;
+    line-height: 30px !important;
+}
+
+
+
+@media screen and (max-width:960px) {
+    .onmobile{
+        justify-content: center;
+    }
+    
+}

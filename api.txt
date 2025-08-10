@@ -1,0 +1,493 @@
+-----------------------------------------------------------------------------
+HOME PAGE API :
+
+api #1:
+
+query: /api/news/topnews
+
+return:
+[
+    {
+        image: "image url",
+        title: "news title",
+        content: "news short explanation"
+        url: "url to website",
+        stats: {
+            views: number,
+            comments: number,
+            likes: number,
+            shares: number,
+            time: timestamp
+        }
+    },
+    X12        
+]
+
+api #2:
+
+query: /api/tops
+
+return:
+{
+    topGainers: [
+        {
+            id: "unique id",    
+            icon: "image url",
+            name: "name",
+            price: number
+        },
+        X3   
+    ],
+    topLosers: 
+    [
+        {
+            id: "unique id",    
+            icon: "image url",
+            name: "name",
+            price: number
+        },
+        X3
+    ],
+    topTwitter: [
+        {
+            id: "unique id",    
+            icon: "image url",
+            name: "name",
+            price: number
+        },
+        X3
+    ]
+}
+
+api #3:  
+
+query:/api/cryptos?page=page-number&rows=rows-count       
+
+return:
+{
+    rows: [
+        {
+            id: "unique id",
+            symbol: "unique symbol",     
+            name: "name"
+            icon: "image url",
+            price: number,
+            percent_24h: number,
+            percent_7d: number,
+            percent_30d: number,
+            marketcap: number,
+            volume_24h: number,
+            circulatingsupply: number,
+            sparkline: "image url"
+        },
+        X10
+    ],
+    total_coins: number
+}
+
+-----------------------------------------------------------------------------
+CRYPTOS PAGE API:
+
+api #3:
+
+query:/api/cryptos?page=page-number&rows=rows-count       
+
+return:
+{
+    rows: [
+        {
+            id: "unique id",
+            symbol: "unique symbol",  
+            name: "name",   
+            icon: "image url",
+            price: number,
+            percent_24h: number,
+            percent_7d: number,
+            percent_30d: number,
+            marketcap: number,
+            volume_24h: number,
+            circulatingsupply: number,
+            sparkline: "image url"
+        },
+        Xrows_in_path_query
+    ],
+    total_coins: number
+}
+
+-----------------------------------------------------------------------------
+EXCHANGES PAGE API:
+
+api #4:
+
+query:/api/exchanges?page=page-number&rows=rows-count 
+
+return:
+{
+    rows: [
+        {
+            id: "unique id",
+            rank: number,
+            icon: "image url",
+            name: "name",
+            trustscore: number,
+            url: "exchange website url",
+            volume_normalized_24h: number,
+            volume_24h: number,
+            monthlyvisits: number,
+            sparkline: "image url",
+        },
+        Xrows_in_path_query
+    ],
+    total_exchanges: number,
+}
+
+-----------------------------------------------------------------------------
+NEWS PAGE API:
+
+api #5:
+
+query:/api/news/recommended
+
+return:
+[
+    {
+        image: "image url",
+        title: "news title",
+        content: "news short explanation",
+        url: "url to website",
+        stats: {
+            views: number,
+            comments: number,
+            likes: number,
+            shares: number,
+            time: timestamp
+        }
+    },
+    X10
+]
+
+api #6:
+
+query:/api/news/mosts
+
+return:
+{
+    mostViewed:[
+        {
+            image: "image url",
+            title: "news title",
+            content: "news short explanation",
+            url: "url to website",
+            stats: {
+                views: number,
+                comments: number,
+                likes: number,
+                time: timestamp
+            },   
+        },X3
+    ],
+    mostLiked:[
+        {
+            image: "image url",
+            title: "news title",
+            content: "news short explanation",
+            url: "url to website",
+            stats: {
+                views: number,
+                comments: number,
+                likes: number,
+                time: timestamp
+            },   
+        },X3
+    ],
+    mostShared:[
+        {
+            image: "image url",
+            title: "news title",
+            content: "news short explanation",
+            url: "url to website",
+            stats: {
+                views: number,
+                comments: number,
+                likes: number,
+                time: timestamp
+            },   
+        },X3
+    ],
+}
+
+api #7:
+
+query:/api/news/latest?count=count     
+
+return:
+[
+    {
+        image: "image url",
+        title: "news title",
+        content: "news short explanation",
+        url: "url to website",
+        stats: {
+            views: number,
+            comments: number,
+            likes: number,
+            shares: number,
+            time: timestamp
+        },
+    },
+    Xcount
+]
+
+-----------------------------------------------------------------------------
+ARBITRAGE PAGE API:
+
+api #8:
+
+query:/api/arbitrage/:id    
+
+return:
+{
+    buy:[
+        {
+            icon: "image url",
+            name: "exchange name",
+            price: number
+        },
+        X5
+    ],
+    sell:[
+        {
+            icon: "image url",
+            name: "exchange name",
+            price: number
+        },
+        X5
+    ],
+}
+
+-----------------------------------------------------------------------------
+FOREX PAGE API:
+
+api #9:
+
+query:/api/forex?page=page-number&rows=rows-count 
+
+return:
+[
+    {
+        pair1_symbol: "country symbol",
+        pair2_symbol: "country symbol",
+        icon1: "image url",
+        icon2: "image url",
+        price: number,
+        change: number,
+        bid: number,
+        ask: number,
+        high: number,
+        low: number,
+        technical: "neutral buy sell strong-buy strong-sell"
+    },
+    Xrows-count
+]
+
+-----------------------------------------------------------------------------
+DETAILS PAGE API:
+
+api #10:
+
+query:/api/details/:id
+
+return:
+{
+    icon: "image url",
+    name: "name",
+    symbol: "symbol",
+    id: "unique id",
+    rank: number,
+    watchlist: number,
+    links: { all related links },
+    communities: { all related },
+    source_code: "source-code url",
+    tags: [...,"tags",...],
+    price: number,
+    price_change: number,
+    price_change_percent: number ,
+    price_convert_eth: number,
+    price_convert_eth_change_percent: number,
+    price_convert_btc_change_percent: number,
+    low_24h: number,
+    low_1m: number,
+    low_1y: number,
+    high_24h: number,
+    high_1m: number,
+    high_1y: number,
+    market_cap: number,
+    market_cap_change_percent: number,
+    fully-diluted_market_cap: number,
+    fully-diluted_market_cap_change_percent: number,
+    volume: number,
+    volume_change_percent: number,
+    dex_volume: number,
+    cex_volume: number,
+    circulating_supply: number,
+    total_supply: number,
+    max_supply: number,
+    market_dominance: number
+}
+
+-----------------------------------------------------------------------------
+DETALS-OVERVIEW PAGE API:
+
+api #11:
+
+query:/api/details/:id/chart?days=days-choice       
+
+return:
+{
+    prices:[
+        [
+            timestamp,
+            price
+        ],
+        Xit's variable
+    ]
+}
+
+api #12:
+
+query:/api/details/:id/chart/range?from=timestamp&to=timestamp
+
+return:
+{
+    prices:[
+        [
+            timestamp,
+            price
+        ],
+        Xit's variable
+    ]
+}
+
+api #13:
+
+query:/api/details/:id/article
+
+{
+    text:"long description of the coin..."
+}
+
+api #14:
+
+query:/api/details/:id/tickers/:id?page=page-number&rows=rows-count       
+
+return:
+{
+    rows: [
+        {
+            icon: "image url",
+            name: "exchange name",
+            base: "base symbol",
+            target: "target symbol",
+            price: number,
+            depth_plus_2: number,
+            depth_minus_2: number,
+            volume: number,
+            volume_percent: number,
+            confidence: "high low ..",
+            liquidity_score: number,
+            update : "recently long-time-ago"
+        },
+        Xrows-count
+    ]
+}
+
+api #15:
+
+query:/api/news/:id?count=count
+
+return:
+[
+    {
+        image: "image url",
+        title: "news title",
+        content: "news short explanation",
+        url: "url to website",
+        stats: {
+            views: number,
+            comments: number,
+            likes: number,
+            shares: number,
+            time: timestamp
+        }
+    },
+    Xcount
+]
+
+-----------------------------------------------------------------------------
+DETAILS-HISTORICAL PAGE API:
+
+api #16:
+
+query:/api/ohlc?days=days-number
+
+return:
+[
+    {
+        date: timestamp,
+        open: number,
+        high: number,
+        low: number,
+        close: number,
+        volume: number,
+        market_cap: number
+    },
+    Xdays-number
+]
+
+api #17:
+
+query:/api/history/:id
+
+return:
+[
+    {
+        price: number
+    },
+    Xfor every year coin existed
+]
+-----------------------------------------------------------------------------
+OUT OF CONTEXT API:
+
+api #18:
+
+query:/api/trending
+
+return:
+[
+    {
+            id: "unique id",
+            symbol: "unique symbol",
+            name: "name",
+            rank: number,
+            icon: "image url",
+            price: number
+    },
+    X7
+]
+
+api #19:
+
+query:/api/search?query=query
+
+return:
+[
+    {
+            id: "unique id",
+            symbol: "unique symbol",
+            name: "name",
+            rank: number,
+            icon: "image url",
+            price: number
+        },
+        Xany number of matches
+]

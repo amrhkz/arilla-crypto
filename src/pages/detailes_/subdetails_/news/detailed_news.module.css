@@ -1,0 +1,54 @@
+.listrow{
+    padding: 7px 10px;
+    margin: 10px 7px;
+    border-radius: 7px;
+    background-color: rgb(230, 230, 230);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.cutebtns{
+    display: flex;
+    padding: 6px;
+    background-color: rgb(223, 223, 223);
+    border-radius: 10px;
+    max-width: fit-content;
+}
+.cutebtns>button{
+    padding: 8px 12px;
+    border-radius: 10px;
+}
+.cutebtns>button:hover{
+    background-color: var(--green);
+    color: white;
+}
+
+.converter{
+    display: flex;
+    flex-direction: column;
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: var(--generalshadow);
+}
+.converter>div:not(.converter>div:nth-child(2)){
+    flex: 1;
+    padding: 30px 20px;
+}
+
+.converter>div:nth-child(2){
+    position: relative;
+}
+
+
+.converter>div:nth-child(2)>*{
+    position: absolute;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    background-color: rgb(245, 245, 245);
+}
+
+
+.converter>div:last-child{
+    background-color: rgb(228, 228, 228);
+}

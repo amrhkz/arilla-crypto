@@ -1,0 +1,372 @@
+-----------------------------------------------------------------------------
+HOME PAGE API :
+
+api #1:
+https://api.arila.pro/getdata/websitetopnews
+query: /api/news/:topnews
+ 
+return:
+[
+    {
+        image: "image url",
+        title: "news title",
+        content: "news short explanation"
+        url: "url to website",
+        stats: {
+            views: number,
+            comments: number,
+            likes: number,
+            time: timestamp
+        }
+    },
+    X12        // this means 12 of this object is needed inside the array
+]
+
+api #2:
+
+query: /api/tops
+https://api.arila.pro/getdata/websitetopcrypto
+return:
+{
+    topGainers: [
+        {
+            id: "unique id",    //every crypto asset must have a unique id to be distinguished from other cryptos
+            icon: "image url",
+            name: "name",
+            price: number
+        },
+        X3   //no more than 3 preferably
+    ],
+    topLosers: 
+    [
+        {
+            id: "unique id",    
+            icon: "image url",
+            name: "name",
+            price: number
+        },
+        X3
+    ],
+    topTwitter: [
+        {
+            id: "unique id",    
+            icon: "image url",
+            name: "name",
+            price: number
+        },
+        X3
+    ]
+}
+
+api #3:  //this api is also going to be used it cryptos page
+
+https://api.arila.pro/getdata/cryptos?page=0&rows=10
+
+
+
+query:/api/cryptos?page=page-number&rows=rows-count       //page=1 & rows=10 in home page
+
+return:
+{
+    rows: [
+        {
+            id: "unique id",
+            symbol: "unique symbol",     //every crypto asset also needs a unique symbol which usually is three letters long
+            name: "name"
+            icon: "image url",
+            price: number,
+            percent_24h: number,
+            percent_7d: number,
+            percent_30d: number,
+            marketcap: number,
+            volume_24h: number,
+            circulatingsupply: number,
+            sparkline: "image url"
+        },
+        X10
+    ],
+    total_coins: number
+}
+
+-----------------------------------------------------------------------------
+CRYPTOS PAGE API:
+
+api #3:
+
+https://api.arila.pro/getdata/cryptos?page=0&rows=5
+
+query:/api/cryptos?page=page-number&rows=rows-count       
+
+return:
+{
+    rows: [
+        {
+            id: "unique id",
+            symbol: "unique symbol",  
+            name: "name",   
+            icon: "image url",
+            price: number,
+            percent_24h: number,
+            percent_7d: number,
+            percent_30d: number,
+            marketcap: number,
+            volume_24h: number,
+            circulatingsupply: number,
+            sparkline: "image url"
+        },
+        Xrows_in_path_query
+    ],
+    total_coins: number
+}
+
+-----------------------------------------------------------------------------
+EXCHANGES PAGE API:
+
+api #4:
+
+
+ //////////method POST 
+https://api.arila.pro/getdata/exchanges 
+/////////// only 20 exchange will be listed
+
+
+query:/api/exchanges?page=page-number&rows=rows-count 
+
+return:
+{
+    rows: [
+        {
+            id: "unique id",
+            rank: number,
+            icon: "image url",
+            name: "name",
+            trustscore: number,
+            url: "exchange website url",
+            volume_normalized_24h: number,
+            volume_24h: number,
+            monthlyvisits: number,
+            sparkline: "image url",
+        },
+        Xrows_in_path_query
+    ],
+    total_exchanges: number,
+}
+
+-----------------------------------------------------------------------------
+NEWS PAGE API:
+
+api #5:
+https://api.arila.pro/getdata/websitenews 
+query:/api/news/:recommended
+
+return:
+[
+    {
+        image: "image url",
+        title: "news title",
+        content: "news short explanation",
+        url: "url to website",
+        stats: {
+            views: number,
+            comments: number,
+            likes: number,
+            time: timestamp
+        }
+    },
+    X10
+]
+
+api #6:
+
+
+https://api.arila.pro/getdata/websitetopnews
+
+
+
+query:/api/news/:mosts
+
+return:
+{
+    mostViewed:[
+        {
+            image: "image url",
+            title: "news title",
+            content: "news short explanation",
+            url: "url to website",
+            stats: {
+                views: number,
+                comments: number,
+                likes: number,
+                time: timestamp
+            },   
+        },X3
+    ],
+    mostLiked:[
+        {
+            image: "image url",
+            title: "news title",
+            content: "news short explanation",
+            url: "url to website",
+            stats: {
+                views: number,
+                comments: number,
+                likes: number,
+                time: timestamp
+            },   
+        },X3
+    ],
+    mostShared:[
+        {
+            image: "image url",
+            title: "news title",
+            content: "news short explanation",
+            url: "url to website",
+            stats: {
+                views: number,
+                comments: number,
+                likes: number,
+                time: timestamp
+            },   
+        },X3
+    ],
+}
+
+api #7:
+
+
+https://api.arila.pro/getdata/websitelatestnews?count=10
+
+
+
+query:/api/news/:latest?count=count     //returns any number of news in demand ,which are recognized az latest news 
+
+return:
+[
+    {
+        image: "image url",
+        title: "news title",
+        content: "news short explanation",
+        url: "url to website",
+        stats: {
+            views: number,
+            comments: number,
+            likes: number,
+            time: timestamp
+        },
+    },
+    Xcount
+]
+
+-----------------------------------------------------------------------------
+ARBITRAGE PAGE API:
+
+api #8:
+ ///////////////////method Post
+https://api.arila.pro/getdata/arbitrage
+example body:
+{
+    "coinName":"BTC"
+}
+
+query:/api/arbitrage/:id    //id is coins id 
+
+return:
+{
+    buy:[
+        {
+            icon: "image url",
+            name: "exchange name",
+            price: number
+        },
+        X5
+    ],
+    sell:[
+        {
+            icon: "image url",
+            name: "exchange name",
+            price: number
+        },
+        X5
+    ],
+}
+
+-----------------------------------------------------------------------------
+FOREX PAGE API:
+
+api #9:
+/////////////////////method POST
+https://api.arila.pro/getdata/forex  
+//////// limited count
+
+query:/api/forex?page=page-number&rows=rows-count 
+
+return:
+[
+    {
+        pair1_symbol: "country symbol",
+        pair2_symbol: "country symbol",
+        icon1: "image url",
+        icon2: "image url",
+        price: number,
+        change: number,
+        bid: number,
+        ask: number,
+        high: number,
+        low: number,
+        technical: "neutral buy sell strong-buy strong-sell"
+    },
+    Xrows-count
+]
+
+-----------------------------------------------------------------------------
+DETAILS PAGE API:
+
+api #10:
+///////////////////Method Post
+https://api.arila.pro/getdata/coininfo
+ /////// example body:
+{
+    "symbol":"btc"
+}
+
+
+
+query:/api/details/:id
+
+return:
+{
+    icon: "image url",
+    name: "name",
+    symbol: "symbol",
+    id: "unique id",
+    rank: number,
+    watchlist: number,
+    links: { all related links },
+    communities: { all related },
+    source_code: "source-code url",
+    tags: [...,"tags",...],
+    price: number,
+    price_change: number,
+    price_change_percent: number ,
+    price_convert_eth: number,
+    price_convert_eth_change_percent: number,
+    price_convert_btc_change_percent: number,
+    low_24h: number,
+    low_1m: number,
+    low_1y: number,
+    high_24h: number,
+    high_1m: number,
+    high_1y: number,
+    market_cap: number,
+    market_cap_change_percent: number,
+    fully-diluted_market_cap: number,
+    fully-diluted_market_cap_change_percent: number,
+    volume: number,
+    volume_change_percent: number,
+    dex_volume: number,
+    cex_volume: number,
+    circulating_supply: number,
+    total_supply: number,
+    max_supply: number,
+    market_dominance: number
+}

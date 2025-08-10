@@ -1,0 +1,119 @@
+/* --------------------------------------------------------------- Price Table */
+.price-list {
+  padding: 25px;
+  position: relative;
+  left: 250px;
+  width: calc(100% - 250px);
+  transition: var(--tran-05);
+}
+.price-table {
+  background: var(--sidebar-color);
+  padding: 25px;
+  border-radius: 12px;
+}
+.sidebar.close ~ .price-list {
+  left: 88px;
+  width: calc(100% - 88px);
+}
+select {
+  cursor: pointer;
+  background: var(--text-color);
+  color: var(--sidebar-color);
+  padding: 2.5px 5px;
+  outline: none;
+  border: none;
+  border-radius: 6px;
+}
+table {
+  width: 100%;
+}
+table tbody tr {
+  text-align: center;
+  font-size: 13px;
+}
+.table-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 25px;
+}
+table tbody tr td span {
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  gap: 15px;
+}
+table tbody tr td span img {
+  width: 25px;
+}
+.border-bottom-table {
+  border-collapse: collapse;
+}
+.border-bottom-table thead th {
+  border: none;
+  padding: 8px;
+  font-size: 12px;
+  cursor: pointer;
+}
+.border-bottom-table thead tr,
+.border-bottom-table tbody tr {
+  color: var(--text-color);
+  border-bottom: 1px solid var(--border-color);
+}
+.border-bottom-table tbody td {
+  border: none;
+  padding: 8px;
+}
+.pagination {
+  width: 200px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.pagination button {
+  cursor: pointer;
+  padding: 4px 8px;
+  border: none;
+  border-radius: 6px;
+  background: var(--text-color);
+  color: var(--sidebar-color);
+}
+.pagination span {
+  color: var(--text-color);
+  font-size: 12px;
+}
+/* table.border-bottom-table tbody tr {
+  display: none;
+} */
+table.border-bottom-table tbody tr.page1 {
+  display: table-row;
+}
+/* .hidden {
+  display: none;
+} */
+@media (max-width: 950px) {
+  .table-volume {
+    display: none;
+  }
+}
+@media (max-width: 780px) {
+  .table-mc {
+    display: none;
+  }
+}
+@media (max-width: 700px) {
+  .table-chart {
+    display: none;
+  }
+}
+@media (max-width: 530px) {
+  .table-7dch {
+    display: none;
+  }
+}
+@media (max-width: 480px) {
+  .table-124ch {
+    display: none;
+  }
+}
+/* --------------------------------------------------------------- Price Table */

@@ -1,0 +1,13 @@
+.news-section-1 {
+  display: flex;
+  gap: 12px;
+  padding: 25px;
+  position: relative;
+  left: 250px;
+  width: calc(100% - 250px);
+  transition: var(--tran-05);
+}
+.sidebar.close ~ .news-section-1{
+    left: 88px;
+    width: calc(100% - 88px);
+}

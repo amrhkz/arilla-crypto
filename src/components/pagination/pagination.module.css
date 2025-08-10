@@ -1,0 +1,11 @@
+.btn{
+    padding: 6px 10px;
+    border-radius: 7px;
+    background-color: var(--blue);
+    color: white;
+}
+
+.active{
+    background-color: black;
+    color: white;
+}

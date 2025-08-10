@@ -1,0 +1,88 @@
+:root{
+    --font-color:#333;
+    --background-color:#eee;
+    --link-color:black;
+  }
+  [data-theme="dark"]{
+      --font-color:#eee;
+      --background-color:#333;
+      --link-color:white;
+  }
+
+.score{
+    width: 100%;
+    height:100%;
+
+    display: flex;
+    align-items: center;
+    
+}
+.score>span:first-child{
+    height: 8px;
+    border-radius: 8px;
+    background-color: var(--green);
+    width: 100%;
+    color: var(--green);
+}
+
+.score>span:last-child{
+    width: 80px;
+}
+
+.leftbtns>select{
+    background-color: var(--background-color);
+    padding: 15px 27px;
+    border-radius: 12px;
+    appearance: none;
+    min-width: fit-content;
+    outline: none;
+}
+
+.rightbtns{
+    display: flex;
+    gap: 10px;
+}
+.rightbtns>button{
+    padding: 15px 27px;
+    /* background-color: var(--blue); */
+    border-radius: 10px;
+    border: 1px solid var(--blue);
+}
+
+.container>p{
+    line-height: 30px;
+}
+@media screen and (max-width: 960px) {
+  
+    .mcap {
+      display: none;
+  
+    }
+    .h24 {
+      display: none;
+  
+    
+    }
+    .d7 {
+      display: none;
+  
+    }
+    .d30 {
+      display: none;
+  
+    }
+    .index {
+      flex: 0.7;
+    }
+    .name {
+   
+        flex: 0.8;
+    }
+    .Price {
+     
+      flex: 1;
+    }
+  
+   
+  }
+  

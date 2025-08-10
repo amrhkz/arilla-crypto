@@ -1,0 +1,29 @@
+.crypto-chart {
+  vertical-align: center;
+  text-align: left;
+  margin-left: 10px;
+  width: 100%;
+  /* height:80%; */
+  /* background: url("../../assets/test.png") no-repeat center center; */
+}
+
+@media screen and (max-width: 960px) {
+  .mcap {
+    display: none;
+  }
+  .h24 {
+    display: none;
+  }
+  .d7 {
+    display: none;
+  }
+  .d30 {
+    display: none;
+  }
+  .v24h {
+    display: none;
+  }
+  .cs {
+    display: none;
+  }
+}

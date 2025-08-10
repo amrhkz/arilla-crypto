@@ -1,0 +1,38 @@
+.carousel {
+  position: relative;
+  left: 250px;
+  width: calc(100% - 250px);
+  height: 40vh;
+  transition: var(--tran-05);
+  padding: 20px;
+  cursor: pointer;
+}
+.sidebar.close ~ .carousel {
+  left: 88px;
+  width: calc(100% - 88px);
+}
+.swiper {
+  height: 100%;
+  width: 100%;
+  border-radius: 12px;
+  background: var(--body-color);
+  transition: var(--tran-05);
+}
+.mySwiper {
+  box-shadow: 0 2px 10px 0 rgba(0, 0, 0, 0.3), 0 3px 10px 0 rgba(0, 0, 0, 0.3);
+}
+.swiper-slide {
+  text-align: center;
+  font-size: 18px;
+  background: var(--sidebar-color);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.swiper-slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
